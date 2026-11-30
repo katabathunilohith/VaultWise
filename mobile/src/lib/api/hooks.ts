@@ -15,6 +15,7 @@ import { api } from "./client";
 import { getConnection, subscribeConnection } from "./connection";
 import { ApiError } from "./errors";
 import { invalidate, MONEY_QUERIES, qk, withMode, type ApiKey } from "./keys";
+import { rememberSampleLink } from "./samples";
 
 /**
  * Only data older than staleTime is fetched again on focus: coming back to the app, or to a tab.
@@ -170,8 +171,15 @@ export function useBadges() {
   return useApiQuery(qk.badges(), api.badges);
 }
 
+/** Fresh well inside the server's 2-hour sample link, so a reopened list brings a new one. */
+const SAMPLES_STALE_MS = 30 * 60_000;
+
 export function useSamples() {
-  return useApiQuery(qk.samples(), api.samples, { staleTime: Infinity });
+  const q = useApiQuery(qk.samples(), api.samples, { staleTime: SAMPLES_STALE_MS });
+  // The list carries the server's signed sample link; keep it also when the list comes from the cache, before
+  // the thumbnails render (an idempotent assignment, not state).
+  if (q.data) rememberSampleLink(getConnection().baseUrl, q.data.link);
+  return q;
 }
 
 /** Polls a Pay with Vaultwise checkout while it's being processed. */

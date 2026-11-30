@@ -4,6 +4,10 @@
 
 **Status:** built (server, web, phone) · Practice-simulated on the phone (canned assistant replies, no Groq calls) · **Switch:** `GROQ_API_KEY` (blank = no AI anywhere); per request, the `x-ai-consent` header (only `yes` lets the AI read; a missing header means no, since [plan 05](../plans/05-server-online.md))
 
+## Why it exists
+
+Reading a photo of a bill or an ID card is the slow, manual part of checking it. The AI does that reading so clean cases can be decided in seconds, and helps with the assistant and the weekly tip. It runs only with the person's consent, is never the only judge of a money decision, and a person or a fixed rule takes over whenever it's off, fails or is refused ([decision 003](../decisions/003-ai-reads-but-cannot-release-money.md), [decision 009](../decisions/009-groq-behind-a-seam.md)).
+
 ## What it does
 
 - Calls Groq's OpenAI-compatible Chat Completions API with two models: a vision model for images and a text model for everything else.

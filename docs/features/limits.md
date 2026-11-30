@@ -4,6 +4,10 @@
 
 **Status:** built on the server and web app; the phone app can view, lower and raise limits but sends emergency requests to the web app · **Switch:** always on (the AI assessment needs `GROQ_API_KEY` and the person's AI consent)
 
+## Why it exists
+
+The people Vaultwise is for know they overspend, so the app lets them tie their own hands: tighten limits at any time, loosen them only once a calendar month. A genuine need can still be met with a short emergency increase, which is scored, decided by a fixed policy and checked by a person when unsure, so the limit can't simply be talked away.
+
 ## What it does
 
 - Three limits per customer, in minor units: **single withdrawal**, **daily withdrawals**, and **monthly emergency access**.

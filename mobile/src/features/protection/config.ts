@@ -10,8 +10,12 @@ export const PROTECTION = {
   idleLock: true,
   /** iOS: a blurred cover whenever the app isn't active (app switcher, Control Center, calls). */
   appSwitcherCover: true,
-  /** Screenshots and recordings blocked on SENSITIVE_ROUTES (Android also blanks the app switcher there). */
-  screenshotBlocking: true,
+  /**
+   * Screenshots and recordings blocked on SENSITIVE_ROUTES and Invest's PIN pads (Android also blanks the
+   * app switcher there). Off only in a build or update bundled with EXPO_PUBLIC_ALLOW_SCREEN_CAPTURE=1, for
+   * recording a demo or mirroring it to a projector; every other build keeps it on.
+   */
+  screenshotBlocking: process.env.EXPO_PUBLIC_ALLOW_SCREEN_CAPTURE !== "1",
   /** "Hide balances" on Home. Off: amounts always show and the eye button is gone. */
   hideBalances: true,
   /** A warning on Home when the phone looks rooted or jailbroken. */

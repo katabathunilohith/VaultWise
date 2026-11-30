@@ -6,7 +6,7 @@ What changed in the server (`src/`) and web app. The phone app has its own log i
 
 ### Added
 
-- **Payout planner (web).** Enter the cash you have, your usual daily costs and the bills due, and see whether it lasts until your next allowance, stipend or pay, and what changes if that money arrives late. It shows the first bill that can't be covered, keeps saved plans, and compares a plan with what actually arrived. A later plan can test the longest delay from up to six of your own checked-in paydays (capped at 14 days in a scenario). The calculation uses calendar dates and whole paise, with no bank connection and no AI calls.
+- **Payout planner (web).** Enter the cash you have, your usual daily costs and the bills due, and see whether it lasts until your next allowance, stipend or pay, and what changes if that money arrives late. It shows the first bill that can't be covered, keeps saved plans, and compares a plan with what actually arrived. A later plan can test the longest delay from up to six of your own checked-in paydays (capped at 14 days in a scenario). The calculation uses calendar dates and whole paise, with no bank connection and no AI calls. Why it exists and the reasons for each design choice: [plan 10](docs/plans/10-payout-planner.md).
 - Account-scoped SQLite storage (`payout_plans`) with validated, retry-safe save and check-in routes (`/api/v1/payout-plans`). Saved plans are included in the account export and deleted when the account closes; the privacy notice, API and data-model references describe them.
 - Regression tests for the payday boundary, the first shortfall, validation, account isolation, duplicate requests and actual-versus-expected results.
 
@@ -14,6 +14,10 @@ What changed in the server (`src/`) and web app. The phone app has its own log i
 
 - **Online at [vaultwise.online](https://vaultwise.online)**, on one AWS EC2 server in Mumbai (Ubuntu, Caddy, systemd) instead of the planned Lightsail. The deploy and restore guides ([deploy/README.md](deploy/README.md), [deploy/restore.md](deploy/restore.md)) now describe EC2: an Elastic IP, a security group, an encrypted EBS disk and daily EBS snapshots, plus fixes for the problems met while setting it up.
 - The README shows the live link and where each part runs.
+
+### Fixed
+
+- **Sample bills on the phone now show the signed-in person's name and currency.** The phone fetches a sample's image and uploads it by URL, without the sign-in token, so the live server printed its default patient, "Alex Morgan", in US dollars, and a rupee withdrawal against it wasn't covered. `GET /samples` now gives a signed-in person a 2-hour link token, and `GET /samples/[key]?t=<token>` draws the bill for that wallet (a bad or expired token is refused with 403 `sample_link_invalid`); see `src/lib/sample-links.ts`. The website's "Use a sample" now sends the sign-in token too.
 
 ## 0.2.0 (2026-11-24)
 
@@ -84,3 +88,12 @@ Tag `v0.1.0` on commit `012a9fc`. The first tester release: the prototype the ph
 - Core/Satellite investing with live market data, SIPs, the price-action engine and walk-forward backtests.
 - Firebase sign-in, the ID check (AI + a person) and account recovery, all off until configured.
 - 28 countries on 8 market rulebooks; the operations console.
+
+How 0.1.0 came together, from the git history:
+
+- **3 October 2026:** the first prototype, as a website: vaults on the double-entry ledger, the audit log, the bill check, emergency money, investing and the operations console (`351d2e5`). The same day, country selection and personal limits with AI-assessed emergency exceptions (pull request #1).
+- **10 October:** the phone app started, in Expo (`24ee17d`, `0be53a1`). From here the phone app is the main product ([decision 006](docs/decisions/006-phone-first-with-expo.md)).
+- **27 October:** Firebase sign-in, the ID check and account recovery, the wallet, custom vault rules, Pay with Vaultwise on the phone, and Practice mode (`8f60a4d`).
+- **22 November:** versioning and over-the-air updates; tagged `v0.1.0` (`012a9fc`).
+
+Why the main pieces are built the way they are: [docs/decisions](docs/decisions/README.md).

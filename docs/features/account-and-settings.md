@@ -6,6 +6,10 @@
 
 Security details (PIN storage, app lock timing, biometrics, the server PIN) live in [phone-security.md](phone-security.md). The UI pieces these screens use are in [../mobile/design-system.md](../mobile/design-system.md). Server-side limit rules are in [limits.md](limits.md); sign-in, ID checks, recovery and account closing are in [identity.md](identity.md); the Practice simulator behind demo mode is in [../mobile/data-layer.md](../mobile/data-layer.md).
 
+## Why it exists
+
+People need to get into the app, unlock it, and manage their account and preferences in one place, from the first screen to closing the account. These screens hold that together; the security rules behind them are explained in [phone-security.md](phone-security.md) and [identity.md](identity.md).
+
 ## What it does
 
 | Screen | Route | Purpose |

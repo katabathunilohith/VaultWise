@@ -143,4 +143,5 @@ The Satellite engine never cleared its own walk-forward gate (out-of-sample prof
 - [docs/README.md](docs/README.md): architecture, every feature with its files and functions, the API, data model and configuration.
 - [docs/process/development-process.md](docs/process/development-process.md) and [module guide](docs/process/module-guide.md): how changes are planned, built, tested and released.
 - [docs/plans/roadmap.md](docs/plans/roadmap.md): what was built in which order, and what's next.
+- [docs/decisions/](docs/decisions/README.md): why each major technical choice was made, what else was considered, and what it costs.
 - [CHANGELOG.md](CHANGELOG.md) (server and web) and [mobile/CHANGELOG.md](mobile/CHANGELOG.md) (phone).

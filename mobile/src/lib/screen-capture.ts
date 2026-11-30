@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Platform } from "react-native";
 import type * as ScreenCaptureModule from "expo-screen-capture";
+import { PROTECTION } from "@/features/protection/config"; // protection
 
 /**
  * Screenshot and screen-recording blocking for sensitive screens (plan 04). Features use this file,
@@ -80,12 +81,16 @@ export async function coverAppSwitcher(on: boolean, blurIntensity?: number): Pro
 
 let nextKey = 0;
 
-/** Blocks screenshots and recordings while the calling screen is mounted and `active` is true. */
+/**
+ * Blocks screenshots and recordings while the calling screen is mounted and `active` is true.
+ * protection: the `screenshotBlocking` switch turns every caller off at once (a demo build).
+ */
 export function useSensitiveScreen(active = true): void {
+  const on = active && PROTECTION.screenshotBlocking;
   useEffect(() => {
-    if (!active) return;
+    if (!on) return;
     const key = `screen-${++nextKey}`;
     void preventScreenCapture(key);
     return () => void allowScreenCapture(key);
-  }, [active]);
+  }, [on]);
 }

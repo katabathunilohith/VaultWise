@@ -15,6 +15,8 @@ The version lives in `app.json` (`expo.version`). Build numbers count up by them
 - The amount keypad no longer covers the form on shorter phones: it sits below the content, which scrolls above it (every keypad screen, for example the new-vault "How will it fill up?" step).
 - The live app labels the Pay tab's built-in checkouts as samples ("Try a sample checkout", a Sample tag, and a note that nothing is paid), since merchants can't send real bills until the server has merchant checkout.
 - The money badge says TEST instead of PRACTICE when the app is on the live server (the money is still pretend).
+- Live sample bills show your name and currency. The app adds the server's signed sample link (from the sample list) to every sample image and upload, so the bill is no longer printed for "Alex Morgan" in US dollars. Needs the server with `GET /samples` link tokens; against an older server it falls back to the old behaviour.
+- Screenshot blocking can be turned off for a demo: an update or build bundled with `EXPO_PUBLIC_ALLOW_SCREEN_CAPTURE=1` lets money and PIN screens be recorded or mirrored to a projector. Every other build keeps blocking on, Invest's PIN pads included.
 
 ## 0.2.0 (2026-11-24)
 
@@ -43,4 +45,12 @@ The version in `app.json`. Tag `v0.2.0` on the commit that releases it. The fing
 
 ## 0.1.0 (2026-11-22)
 
-- First tester release: vaults, proof checks, emergency money, wallet, Pay with Vaultwise and investing, all in Practice mode.
+- First tester release, all in Practice mode ([why Practice](../docs/decisions/007-practice-mode.md)):
+  - Home, vaults and making a vault, with auto-save rules;
+  - withdrawing against a bill, with the sample bills and the four-step progress tracker;
+  - emergency money (Tier 1 at once, Tier 2 after a pause);
+  - the wallet, and Pay with Vaultwise sample checkouts;
+  - investing (Core plans, Satellite in practice), and the assistant;
+  - custom vault rules;
+  - sign-in, ID check and recovery screens, off in the Practice-only builds.
+- Started on 10 October 2026 as the move from a website to a phone app ([decision 006](../docs/decisions/006-phone-first-with-expo.md)); most of these screens arrived on 27 October.

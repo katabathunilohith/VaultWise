@@ -6,6 +6,10 @@
 
 This page is the phone side only. The server's MPIN check and lock are in [mpin.md](mpin.md); registered devices, alerts and texted codes are in [devices-alerts-otp.md](devices-alerts-otp.md); sign-in tokens are in [identity.md](identity.md). Screen-by-screen settings flows are in [account-and-settings.md](account-and-settings.md). The module's own notes, with a removal table, are in [mobile/src/features/protection/README.md](../../mobile/src/features/protection/README.md).
 
+## Why it exists
+
+A phone can be lost, borrowed or watched. The protections close the known phone gaps: app lock was off by default with no idle timeout, balances showed in screenshots and the app switcher, the sign-in token sat in unencrypted storage, biometric shortcuts could bypass the PIN, and there was no root check (security gaps 8 to 11 in [security.md](../security.md)). Why each part was built this way: [plan 04](../plans/04-phone-protection.md).
+
 ## What it does
 
 | Protection | What a person sees | Switch | Checked where |
@@ -105,7 +109,8 @@ This page is the phone side only. The server's MPIN check and lock are in [mpin.
 - **Android:** `preventScreenCaptureAsync()` sets `FLAG_SECURE`. Screenshots and recordings come out black, and the app's preview in recent apps is blank, but only while one of these routes is on screen.
 - **iOS:** screenshots and recordings are blocked on the same routes.
 - `lib/screen-capture.ts` holds a set of keys; capture comes back only when every key is released. It loads `expo-screen-capture` lazily and does nothing on the web or in a build without it.
-- A PIN pad inside a tab has no route of its own, so it holds the adapter itself: Invest's Core buy (`invest/core/LumpSumModal.tsx` calls `useSensitiveScreen(visible)` while it's open). Every other screen is covered by adding its route to `SENSITIVE_ROUTES`.
+- A PIN pad inside a tab has no route of its own, so it holds the adapter itself: Invest's Core buy (`invest/core/LumpSumModal.tsx` calls `useSensitiveScreen(visible)` while it's open), the SIP plan's MPIN step (`PlanModal.tsx`) and Practice's Satellite allocation (`invest/practice/AllocateModal.tsx`). Every other screen is covered by adding its route to `SENSITIVE_ROUTES`.
+- **Turning it off for a demo.** FLAG_SECURE also blacks out these screens in screen recordings and when the phone is mirrored or cast to a projector. A build or over-the-air update bundled with `EXPO_PUBLIC_ALLOW_SCREEN_CAPTURE=1` sets `screenshotBlocking` to false, and `useSensitiveScreen()` then does nothing anywhere, Invest's PIN pads included. Every other build keeps it on. An update reaches every phone on its channel, so publish a normal update afterwards to turn it back on.
 
 ### Hide balances
 

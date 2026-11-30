@@ -6,6 +6,10 @@
 
 The module's own notes are in [src/lib/invest/README.md](../../src/lib/invest/README.md): the price-provider seam, per-customer strategies and which routes need the MPIN. Other code imports from `@/lib/invest` (the barrel, [index.ts](../../src/lib/invest/index.ts)); the browser imports only `sip-rule.ts`, because the barrel pulls in the database.
 
+## Why it exists
+
+Investing was part of the first prototype (3 October 2026, `351d2e5`). **To confirm:** the reason it was included in a savings app was never written down. What the code makes clear is the boundary: Core buys a model portfolio at live prices but brokerage execution is simulated as ledger fills, and the Satellite engine stays in paper trading, with live capital locked, because (as the README records) it never cleared its own walk-forward gate.
+
 ## What it does
 
 - Scores a seven-question **risk profile** into a 0–100 score and one of five bands.

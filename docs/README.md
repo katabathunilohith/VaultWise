@@ -9,6 +9,7 @@ Everything you need to understand, change and release Vaultwise. Start with the 
 | Doc | Read it when |
 |---|---|
 | [Architecture](architecture.md) | You're new, or a change crosses the server, web app and phone app |
+| [Decisions](decisions/README.md) | You want to know why a major technical choice was made, what else was considered, and what it costs |
 | [Development process](process/development-process.md) | Before your first pull request, and before each release |
 | [Building a feature module](process/module-guide.md) | Before you add a feature: how this codebase applies SOLID |
 | [Security overview](security.md) | Before touching sign-in, PINs, money moves or personal data |

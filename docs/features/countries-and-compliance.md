@@ -4,6 +4,10 @@
 
 **Status:** built · **Switch:** always on (rule values are illustrative planning defaults, not legal advice; the file says each market needs counsel sign-off)
 
+## Why it exists
+
+Money rules differ by country: the currency, withdrawal caps, how old a bill may be, what has to be disclosed. Keeping every rule number in one per-market table means the code has no country-specific branches, and supporting a market is a change to data, not code. Vaultwise is aimed at India first (rupees, the India ID steps, a server in Mumbai); the other markets come from the first prototype and use illustrative values, not legal advice.
+
 ## What it does
 
 - Supports **8 markets** (US, EU, UK, IN, SG, CA, AU, AE) and **28 countries**: 7 that map one-to-one, plus 21 euro-area countries that share the EU market.

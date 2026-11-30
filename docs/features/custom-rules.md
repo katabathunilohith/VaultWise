@@ -6,6 +6,10 @@
 
 The phone feature folder has its own README with the off switch and a full removal checklist: [mobile/src/features/custom-rules/README.md](../../mobile/src/features/custom-rules/README.md). This page covers how the feature works end to end and does not repeat that checklist.
 
+## Why it exists
+
+The five built-in purposes (health, education, housing, emergency, retirement) can't cover everything people save for, like a PS5, a trip or a course fee. A custom vault lets its owner write what the money may pay for and what proof they'll show. Because nobody else defined that rule, a custom vault that doesn't borrow a built-in purpose's rules always has its bills confirmed by a person ([decision 003](../decisions/003-ai-reads-but-cannot-release-money.md)).
+
 ## What it does
 
 - When creating a **custom** vault, the owner picks: write their own rule, or borrow a category's template.

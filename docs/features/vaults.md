@@ -4,6 +4,10 @@
 
 **Status:** built (server and web app); phone app built, with a Practice simulator that copies the main rules · **Switch:** always on
 
+## Why it exists
+
+Money set aside for a purpose usually sits in the same account people spend from, so it gets spent before the purpose arrives. A vault separates that money and locks it: there's no withdraw-anytime button, and money comes out only against a bill for its purpose ([proof-verification.md](proof-verification.md)) or through emergency money ([emergency.md](emergency.md)). That friction is the product. The double-entry ledger underneath exists so every balance can be proven ([decision 001](../decisions/001-double-entry-ledger.md)).
+
 ## What it does
 
 - A customer opens a vault for one of six purposes (health, education, housing, emergency, retirement, custom). Each vault gets its own ledger account and starts `locked`.

@@ -6,6 +6,10 @@
 
 The AI consent change from the same plan (a missing `x-ai-consent` header now means no) is in [ai.md](ai.md). The deployment steps themselves are in [deploy/README.md](../../deploy/README.md); this page explains the code and points there rather than copying it.
 
+## Why it exists
+
+Practice mode lives on one phone. To give testers real accounts that work across devices, let reviewers check bills in the admin console and run the real AI check (with permission), the server has to run on the internet, which means sign-in, security headers, rate limits and backups. Money stays pretend, because the bank is simulated. Why each part was built this way: [plan 05](../plans/05-server-online.md); where it runs: [decision 010](../decisions/010-hosting-on-ec2.md).
+
 ## What it does
 
 For a person using Vaultwise:
