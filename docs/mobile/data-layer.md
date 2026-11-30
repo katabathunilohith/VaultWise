@@ -86,7 +86,7 @@ A few live methods do more than one request:
 | `payIntents` | Always the dry run's sample checkouts, sized to the live wallet currency. |
 | `reset(pin?)` | Posts `/reset` (with `{ pin }` when given: closing a signed-in account needs the MPIN), then resets the dry-run checkouts. |
 | `assistant` | Streams with `expo/fetch` and calls `onDelta` per chunk. It builds its own headers: `Authorization`, the three device headers, and `x-ai-consent` from the **assistant** switch (`session.aiConsent`), not from `aiChecks`. The server answers 403 `ai_consent_required` without a yes; `useChat.ts` turns that into "Turn on AI answers first…" ([ai.md](../features/ai.md)). |
-| `exportUrl`, `sampleUri` | Build URLs from the current base URL; no request. |
+| `exportUrl`, `sampleUri` | Build URLs from the current base URL; no request. `sampleUri` adds the server's signed sample link (`?t=`, remembered from `samples`), so the bill prints the signed-in person's name and currency. |
 
 ### http.ts: requests and headers
 

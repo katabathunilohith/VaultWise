@@ -459,6 +459,19 @@ export interface Sample {
   expect: string;
 }
 
+/** A short-lived signed link from the live server, so sample images print the signed-in person's name and currency. */
+export interface SampleLink {
+  token: string;
+  /** Unix ms after which the server refuses it. */
+  expiresAt: number;
+}
+
+export interface SamplesResponse {
+  samples: Sample[];
+  /** Live, while someone is signed in. Practice has none (it uses the bundled images). */
+  link?: SampleLink;
+}
+
 /** Inputs in major units, as the API expects them. */
 export interface CreateVaultInput {
   name: string;

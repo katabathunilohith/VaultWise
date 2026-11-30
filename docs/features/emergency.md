@@ -4,6 +4,10 @@
 
 **Status:** built (server, web app, phone app); Practice-simulated on the phone when it runs without a server · **Switch:** always on (submitting needs a verified ID when the KYC gate is on, see [identity.md](identity.md))
 
+## Why it exists
+
+A lock that can't be opened in a real emergency would stop people trusting vaults with their money at all. Emergency money keeps savings reachable when it matters: Health vaults pay at once, the rest after the MPIN and a short safety pause, and the receipt comes afterwards, never before. The monthly limits, the pause and the cooling-off after repeated requests stop "emergency" becoming a back door around the bill check.
+
 ## What it does
 
 - Splits the amount across vaults: Health vaults first (Tier 1), then the other vaults in a fixed order (Tier 2).

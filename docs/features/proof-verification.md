@@ -4,6 +4,10 @@
 
 **Status:** built (server and web) · Practice-simulated on the phone in Practice mode · **Switch:** always on; `GROQ_API_KEY` decides whether the vision model reads the bill (without it every bill goes to a person)
 
+## Why it exists
+
+A lock is only as good as its key. The bill check is the key to a vault: money leaves only against a bill for the vault's purpose, checked for editing and for reuse, so a fake or recycled bill can't open it. Doing that reading by hand for every withdrawal would be slow, so the AI reads clean bills in seconds, but only with the person's consent and never as the only judge: anything doubtful goes to a person, and a refusal can be appealed ([decision 003](../decisions/003-ai-reads-but-cannot-release-money.md)).
+
 ## What it does
 
 - A withdrawal waits in `awaiting_proof` until the customer uploads a photo or scan of a bill. An emergency payout can ask for a receipt afterwards; that receipt goes through the same pipeline.
@@ -177,8 +181,8 @@ The web page `/proofs/{id}` polls every 700 ms (`useProof()`) and shows every st
 | GET | `/api/v1/proofs/{id}` | Owner (read access) | Proof, stages, extraction, verdict |
 | GET | `/api/v1/proofs/{id}/file?kind=original\|ela` | Firebase mode: owner or admin. Prototype mode: any customer | The stored image or ELA heatmap |
 | POST | `/api/v1/proofs/{id}/appeal` | Owner | Appeal a declined verification (`note` 5–500 chars) |
-| GET | `/api/v1/samples` | Anyone | Sample list |
-| GET | `/api/v1/samples/{key}` | Anyone (uses the signed-in name if present) | Rendered sample JPEG |
+| GET | `/api/v1/samples` | Anyone | Sample list, plus a 2-hour sample link token for a signed-in person |
+| GET | `/api/v1/samples/{key}` | Anyone (`?t=` link token, else the signed-in name if present) | Rendered sample JPEG |
 | GET | `/api/v1/admin/reviews/{proofId}` | Admin | Proof plus owner, decision history and recent flags |
 | POST | `/api/v1/admin/reviews/{proofId}` | Admin | `approved` or `denied` with a note (3–500 chars) |
 
@@ -225,7 +229,7 @@ The web page `/proofs/{id}` polls every 700 ms (`useProof()`) and shows every st
 | `old-invoice` | account holder | Dated 300 days ago, outside the 120-day window |
 | `tampered-invoice` | account holder | A new total pasted over the real one (ELA fires) |
 
-`renderSample()` draws each bill as SVG, places it on a desk-coloured background with a 1.2° tilt and saves it as a JPEG. Dates are fresh, amounts scale to the user's currency, and reference numbers are deterministic, so the same sample twice is a byte-identical duplicate. The phone bundles static copies in `mobile/assets/samples/` for Practice mode; live, it uploads the server's copy by URL. The live AI test (`npm run test:ai`) renders the samples at run time with `renderSample()`, so their dates stay inside the 120-day window (maintainability B20, 2026-11-24).
+`renderSample()` draws each bill as SVG, places it on a desk-coloured background with a 1.2° tilt and saves it as a JPEG. Dates are fresh, amounts scale to the user's currency, and reference numbers are deterministic, so the same sample twice is a byte-identical duplicate. The phone bundles static copies in `mobile/assets/samples/` for Practice mode; live, it uploads the server's copy by URL. An image or upload request by URL carries no sign-in token, so the sample list gives a signed-in person a 2-hour link token ([src/lib/sample-links.ts](../../src/lib/sample-links.ts), HMAC with `IDENTITY_SECRET`), and the phone adds `?t=<token>` to every sample URL (`sampleUrl()` in `mobile/src/lib/api/samples.ts`); without it the server would print its default patient, "Alex Morgan", in US dollars. The live AI test (`npm run test:ai`) renders the samples at run time with `renderSample()`, so their dates stay inside the 120-day window (maintainability B20, 2026-11-24).
 
 ## Configuration
 

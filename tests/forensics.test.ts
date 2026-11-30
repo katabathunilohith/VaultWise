@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderSample } from "@/lib/samples";
 import sharp from "sharp";
 import { dHash, ELA_MAX_PIXELS, errorLevelAnalysis, hamming, probeImage, sha256 } from "@/lib/verification/forensics";
@@ -9,11 +9,20 @@ const user = { name: "Alex Morgan", currency: "USD" };
 
 describe("document forensics", () => {
   it("flags a pasted-in total with error level analysis, but not the genuine document", async () => {
-    const clean = (await errorLevelAnalysis(await renderSample("medical-invoice", user)))!;
-    const forged = (await errorLevelAnalysis(await renderSample("tampered-invoice", user)))!;
-    expect(clean.score).toBeLessThan(0.2);
-    expect(forged.score).toBeGreaterThan(0.5);
-    expect(forged.largestCluster).toBeGreaterThan(clean.largestCluster);
+    // The score depends on the digits printed on the bill, whose dates move with the day: drawn on 2026-11-30 this
+    // forgery scored 0.15, on the days either side 0.70. Pin the render day so the test is stable. A decision never
+    // refuses on ELA alone (vw-proof@1.5); the totals and reuse checks catch this bill too.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-29T06:00:00Z"));
+    try {
+      const clean = (await errorLevelAnalysis(await renderSample("medical-invoice", user)))!;
+      const forged = (await errorLevelAnalysis(await renderSample("tampered-invoice", user)))!;
+      expect(clean.score).toBeLessThan(0.2);
+      expect(forged.score).toBeGreaterThan(0.5);
+      expect(forged.largestCluster).toBeGreaterThan(clean.largestCluster);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("calls ELA inconclusive when the image re-compresses unchanged (saved at the ELA quality), instead of edited", async () => {

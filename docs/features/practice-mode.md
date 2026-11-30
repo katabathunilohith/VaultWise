@@ -16,6 +16,10 @@ sensitive slices, devices, alerts, texted codes and the ID check steps; and on 2
 external review: the ID gate on every money move, the MPIN for Core plans and Satellite
 allocations, the emergency Tier 2 order, the payday window, and the phone's first tests.
 
+## Why it exists
+
+App stores accept real-money finance apps only from licensed companies, testers shouldn't need an account or a server to try the app, and a demo must survive a lost connection. Practice mode answers every call on the phone itself, and public builds use nothing else ([decision 007](../decisions/007-practice-mode.md)). Its data is saved on the phone because testers used to lose their vaults when they closed the app ([plan 01](../plans/01-practice-data-saved.md)).
+
 ## What it does
 
 - Implements the same `Api` as the live client, method for method, so screens don't know which

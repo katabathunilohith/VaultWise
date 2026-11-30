@@ -6,6 +6,7 @@ import { CircleCheck, CircleX, Eye, FileImage, Gavel, Hourglass, ImageUp, Loader
 import { api, refreshAll, useApi } from "@/lib/client";
 import { CATEGORIES, fmtMoney, type VaultCategory } from "@/lib/shared";
 import { AuthedImage } from "./identity/media"; // identity
+import { withIdentity } from "./identity/session"; // identity
 import { moneyErrorText, MpinField, mpinReady } from "./mpin"; // mpin
 import { askAiConsent } from "./ai-consent"; // ai-consent
 import { Badge, Button, ErrorNote, Field, MoneyInput, Notice, Progress, Segmented, StatusIcon, Textarea, Input, cx, useToast } from "./ui";
@@ -65,7 +66,8 @@ export function ProofPicker({ file, onFile }: { file: File | null; onFile: (f: F
   const pickSample = async (key: string) => {
     setLoadingSample(key);
     try {
-      const res = await fetch(`/api/v1/samples/${key}`);
+      // identity: signed in, the sample is printed with the person's name and currency (otherwise the default patient).
+      const res = await fetch(`/api/v1/samples/${key}`, await withIdentity({ cache: "no-store" }));
       const blob = await res.blob();
       onFile(new File([blob], `${key}.jpg`, { type: "image/jpeg" }));
     } finally {

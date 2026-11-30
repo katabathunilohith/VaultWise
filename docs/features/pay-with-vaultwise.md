@@ -4,6 +4,10 @@
 
 **Status:** Practice-simulated (phone only; the server has no `/pay` routes yet) · **Switch:** none. The phone falls back to an on-device dry run whenever the server answers 404 on `/pay/*`.
 
+## Why it exists
+
+Spending vault money after the fact means paying, then uploading a bill. If the merchant sends its own invoice at checkout, the proof is structured and checked before any money moves, and the money goes from the right vault straight to the merchant. It's deliberately a checkout paid from vaults, not a card gateway, which would need payment licences ([decision 011](../decisions/011-pay-from-vaults-not-a-card-gateway.md)). It stays a phone-only simulation until the server routes exist.
+
 ## What it does
 
 - Opens a checkout from a scanned QR code, a "Waiting for you" card, a typed merchant code, or a merchant link (`vaultwise://pay/<intentId>`).

@@ -9,6 +9,10 @@ The two module READMEs are the detailed reference. This page summarises them and
 - Server: [src/lib/wallet/README.md](../../src/lib/wallet/README.md) (moves, rules, API bodies, switch, removal)
 - Phone: [mobile/src/features/wallet/README.md](../../mobile/src/features/wallet/README.md) (screens, routes, error handling, Practice, removal)
 
+## Why it exists
+
+Vaults hold money for goals; people also need a balance to spend from day to day. The wallet is that balance inside the app, with an optional daily limit and a "safe to spend today" figure that keeps fixed auto-saves aside, so everyday spending doesn't eat into the vaults. Like other optional features it has an off switch ([decision 012](../decisions/012-features-as-removable-modules.md)).
+
 ## What it does
 
 - Shows a wallet balance, the bank balance, and recent wallet activity (last 20 moves).

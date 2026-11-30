@@ -6,6 +6,10 @@
 
 The module's own notes are in [src/lib/mpin/README.md](../../src/lib/mpin/README.md). The binding interface is in [contracts.md](../plans/contracts.md), "MPIN (plan 03)". Where the code differs from the contract is listed in that file under "Deviations as built".
 
+## Why it exists
+
+Before the MPIN, money could move with no PIN checked by the server, and nothing limited guesses (security gaps 2, 3, 6 and 7 in [security.md](../security.md)). Every money move now needs a 6-digit MPIN that the server checks, because a check on the phone alone can be skipped by a modified app ([decision 002](../decisions/002-server-decides-every-rule.md)), with a lock that gets longer after repeated wrong tries. Why each part was built this way: [plan 03](../plans/03-mpin.md).
+
 ## What it does
 
 For a person using Vaultwise:

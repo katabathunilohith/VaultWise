@@ -13,6 +13,7 @@ import { walletLive } from "./wallet";
 import { payDryRun } from "./pay-sim";
 import type { PaymentIntent } from "./pay-types";
 import { isPracticeMode } from "./practice";
+import { rememberSampleLink, sampleUrl } from "./samples";
 import type {
   Accounts,
   Activity,
@@ -32,7 +33,7 @@ import type {
   UpdateVaultInput,
   Portfolio,
   ProofView,
-  Sample,
+  SamplesResponse,
   UploadFile,
   Vault,
   VaultDetail,
@@ -146,8 +147,12 @@ const live = {
   simulate: (type: "salary" | "spend") => post<{ ok: true }>("/accounts/simulate", { type }),
   sweep: () => post<{ ok: true }>("/accounts/sweep"),
   badges: () => request<BadgesResponse>("/badges"),
-  samples: () => request<{ samples: Sample[] }>("/samples"),
-  sampleUri: (key: string) => `${getConnection().baseUrl}/api/v1/samples/${key}`,
+  samples: async () => {
+    const res = await request<SamplesResponse>("/samples");
+    rememberSampleLink(getConnection().baseUrl, res.link); // signed link: samples print the person's name and currency
+    return res;
+  },
+  sampleUri: (key: string) => sampleUrl(key),
 
   /** Streams the assistant's reply; calls onDelta with each chunk of text. */
   assistant: async (

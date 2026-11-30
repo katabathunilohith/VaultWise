@@ -4,6 +4,10 @@
 
 **Status:** partly built. Sign-in, sessions, access rules, recovery claims, the reviewer console and account closing are built. The ID photo check is a Practice-grade check (vision model plus rules), not official KYC; the official provider slot and real email delivery are not built. The steps flow for India (PAN, Aadhaar through DigiLocker, bank account by reverse penny drop, [plan 07](../plans/07-onboarding-checks.md)) is built on the server and web with a test provider and a Setu adapter that hasn't run against Setu yet. The phone has the same steps against a live server and simulates them in Practice ([On the phone](#on-the-phone)). · **Switch:** `FIREBASE_PROJECT_ID` on the server (unset = prototype mode); `KYC_FLOW` (`photo` or `steps`). Web: `NEXT_PUBLIC_FIREBASE_*` plus `IDENTITY_ENABLED`. Phone: `EXPO_PUBLIC_FIREBASE_*` plus `SIGN_IN_ENABLED`, `KYC_ENABLED`, `RECOVERY_ENABLED`.
 
+## Why it exists
+
+Real accounts need sign-in, and money services in India need to know who their customers are. Sign-in uses Firebase, with every token checked by our own server ([decision 008](../decisions/008-firebase-authentication.md)). The ID steps (PAN, Aadhaar through DigiLocker, a bank account) run through a licensed provider's test mode, because a student team can't run Aadhaar or UPI checks itself: both need government or NPCI approval. Why each part was built this way: [plan 07](../plans/07-onboarding-checks.md).
+
 ## What it does
 
 - Runs in one of two modes. **Prototype mode** (no `FIREBASE_PROJECT_ID`): one wallet per server, the first user is the customer, nobody signs in. **Firebase mode**: every API call carries a Firebase ID token, and each sign-in opens its own wallet.

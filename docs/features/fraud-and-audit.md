@@ -4,6 +4,10 @@
 
 **Status:** built (server and web ops console; the phone reads only the customer's own audit rows) · **Switch:** always on (who may read ops data depends on `FIREBASE_PROJECT_ID` and `ADMIN_EMAILS`)
 
+## Why it exists
+
+Money and decisions have to be checkable afterwards: who moved what, when, and why a bill was approved or refused. The audit log records every state change in a chain where an edit shows, and keeps copies of its head outside the database so even a rebuilt chain is caught ([decision 001](../decisions/001-double-entry-ledger.md)). The risk score helps reviewers spot unusual emergency requests; it never blocks money on its own.
+
 ## What it does
 
 - Scores each emergency request from 0 to 100 using six hand-set features. The score never blocks money.

@@ -6,6 +6,10 @@
 
 Each module has its own README: [src/lib/devices/README.md](../../src/lib/devices/README.md), [src/lib/alerts/README.md](../../src/lib/alerts/README.md), [src/lib/otp/README.md](../../src/lib/otp/README.md). The binding interface is in [contracts.md](../plans/contracts.md), "Devices, alerts and OTP (plan 06)".
 
+## Why it exists
+
+A stolen password shouldn't be enough to take someone's money. Like UPI apps, the account knows which phones it's on, a new phone has to prove itself with a texted code and the MPIN before it can move more than a small amount, and every login and money move raises an alert (security gaps 13 and 14 in [security.md](../security.md)). Why each part was built this way: [plan 06](../plans/06-devices-alerts-otp.md).
+
 ## What it does
 
 For a person using Vaultwise:
