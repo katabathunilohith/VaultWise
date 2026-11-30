@@ -15,6 +15,8 @@ The version lives in `app.json` (`expo.version`). Build numbers count up by them
 - The amount keypad no longer covers the form on shorter phones: it sits below the content, which scrolls above it (every keypad screen, for example the new-vault "How will it fill up?" step).
 - The live app labels the Pay tab's built-in checkouts as samples ("Try a sample checkout", a Sample tag, and a note that nothing is paid), since merchants can't send real bills until the server has merchant checkout.
 - The money badge says TEST instead of PRACTICE when the app is on the live server (the money is still pretend).
+- Live uploads work on phones again. Expo SDK 58 had swapped in its own `fetch`, which can't send the file parts the app uploads bills and receipts with; the live profiles now set `EXPO_PUBLIC_USE_RN_FETCH=1` to keep React Native's `fetch`.
+- The bill check polls a live server every second instead of every 400 ms, and a rate-limit answer only slows it down instead of stopping it, so two withdrawals close together don't leave the check screen waiting.
 - Live sample bills show your name and currency. The app adds the server's signed sample link (from the sample list) to every sample image and upload, so the bill is no longer printed for "Alex Morgan" in US dollars. Needs the server with `GET /samples` link tokens; against an older server it falls back to the old behaviour.
 - Screenshot blocking can be turned off for a demo: an update or build bundled with `EXPO_PUBLIC_ALLOW_SCREEN_CAPTURE=1` lets money and PIN screens be recorded or mirrored to a projector. Every other build keeps blocking on, Invest's PIN pads included.
 
