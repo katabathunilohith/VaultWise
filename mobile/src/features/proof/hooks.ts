@@ -6,15 +6,24 @@ import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import { useApiQuery } from "@/lib/api/hooks";
 import { byKey, qk } from "@/lib/api/keys";
+import { isPracticeMode } from "@/lib/api/practice";
 import { haptic } from "@/lib/haptics";
 import { outcomeOf } from "./verdict";
 
-const POLL_MS = 400;
+/**
+ * Practice answers on the phone, so it can be asked often. Live, a check takes about 25 s with the AI read, and
+ * every ask counts toward the server's general limit (120 a minute per person and per address), so two
+ * withdrawals close together at 400 ms could run into it.
+ */
+const pollMs = () => (isPracticeMode() ? 400 : 1000);
 /** After a network or server error, keep trying, but more gently. */
 const RETRY_MS = 2500;
 
-/** A 4xx answer (not found, not yours) won't change by asking again. */
-const isFinalError = (e: unknown) => e instanceof ApiError && e.status >= 400 && e.status < 500;
+/**
+ * A 4xx answer (not found, not yours) won't change by asking again. A 429 (the rate limit) will, so it only
+ * slows the polling down instead of leaving the check screen waiting forever.
+ */
+const isFinalError = (e: unknown) => e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429;
 
 /**
  * A proof by id, polled every 400 ms until it has an outcome. That includes a check the server
@@ -28,7 +37,7 @@ export function useProofPoll(id: string | undefined) {
     refetchInterval: (q) => {
       if (outcomeOf(q.state.data?.verification)) return false;
       if (q.state.status === "error") return isFinalError(q.state.error) ? false : RETRY_MS;
-      return POLL_MS;
+      return pollMs();
     },
   });
 }
